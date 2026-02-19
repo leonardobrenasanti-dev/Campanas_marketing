@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaña Creada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #3dc04e 0%, #757976 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .success-icon {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .datos {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .dato {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .dato:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .dato-label {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .dato-valor {
+            color: #333;
+            font-size: 15px;
+        }
+
+        .imagen-preview {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .boton {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .boton-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .boton-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .boton-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .boton-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h1>¡Campaña Creada Exitosamente!</h1>
+        <p class="subtitle">Aquí está el resumen de tu campaña</p>
+
+        <div class="datos">
+            <div class="dato">
+                <div class="dato-label">Nombre de la Campaña</div>
+                <div class="dato-valor">{{ nombre_campana }}</div>
+            </div>
+
+            <div class="dato">
+                <div class="dato-label">Asunto</div>
+                <div class="dato-valor">{{ asunto }}</div>
+            </div>
+
+            {% if texto_vista_previa %}
+            <div class="dato">
+                <div class="dato-label">Vista Previa</div>
+                <div class="dato-valor">{{ texto_vista_previa }}</div>
+            </div>
+            {% endif %}
+
+            <div class="dato">
+                <div class="dato-label">Título</div>
+                <div class="dato-valor">{{ titulo }}</div>
+            </div>
+
+            <div class="dato">
+                <div class="dato-label">Texto</div>
+                <div class="dato-valor">{{ texto }}</div>
+            </div>
+
+            {% if imagen %}
+            <div class="dato">
+                <div class="dato-label">Imagen</div>
+                <div class="dato-valor">
+                    {{ imagen }}
+                    <img src="{{ url_for('static', filename='uploads/' + imagen) }}" alt="Imagen de campaña" class="imagen-preview">
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="botones">
+            <a href="/" class="boton boton-primary">Crear Nueva Campaña</a>
+            <button onclick="window.print()" class="boton boton-secondary">Imprimir</button>
+        </div>
+    </div>
+</body>
+</html>

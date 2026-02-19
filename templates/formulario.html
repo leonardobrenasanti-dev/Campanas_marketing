@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Campaña</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #3deb5a 0%, #4b4a4b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .seccion {
+            margin-bottom: 35px;
+        }
+
+        .seccion-titulo {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #444;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border: 2px dashed #d0d0d0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .file-input-label svg {
+            margin-right: 8px;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Crear Nueva Campaña</h1>
+        <p class="subtitle">Completa los siguientes campos para crear tu campaña de email</p>
+
+        <form action="/enviar" method="POST" enctype="multipart/form-data">
+            <!-- Sección: Campaña -->
+            <div class="seccion">
+                <div class="seccion-titulo">Campaña</div>
+                <div class="campo">
+                    <label for="nombre_campana">Nombre de la campaña:</label>
+                    <input type="text" id="nombre_campana" name="nombre_campana" required placeholder="Ej: Promoción de Verano 2026">
+                </div>
+            </div>
+
+            <!-- Sección: Asunto -->
+            <div class="seccion">
+                <div class="seccion-titulo">Asunto</div>
+                <div class="campo">
+                    <label for="asunto">Asunto del mensaje:</label>
+                    <input type="text" id="asunto" name="asunto" required placeholder="El asunto que verá el destinatario">
+                </div>
+                <div class="campo">
+                    <label for="texto_vista_previa">Texto de vista previa:</label>
+                    <input type="text" id="texto_vista_previa" name="texto_vista_previa" placeholder="Texto adicional que aparece junto al asunto">
+                </div>
+            </div>
+
+            <!-- Sección: Diseño -->
+            <div class="seccion">
+                <div class="seccion-titulo">Diseño</div>
+                <div class="campo">
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" name="titulo" required placeholder="Título principal del mensaje">
+                </div>
+                <div class="campo">
+                    <label for="texto">Texto:</label>
+                    <textarea id="texto" name="texto" required placeholder="Escribe aquí el contenido de tu mensaje..."></textarea>
+                </div>
+                <div class="campo">
+                    <label for="imagen">Imagen:</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="imagen" name="imagen" accept="image/*">
+                        <label for="imagen" class="file-input-label">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M16.88 9.1A4 4 0 0 1 16 17H5a5 5 0 0 1-1-9.9V7a3 3 0 0 1 4.52-2.59A4.98 4.98 0 0 1 17 8c0 .38-.04.74-.12 1.1zM11 11h3l-4-4-4 4h3v3h2v-3z"/>
+                            </svg>
+                            Seleccionar imagen
+                        </label>
+                    </div>
+                    <div class="file-name" id="file-name"></div>
+                </div>
+            </div>
+
+            <button type="submit">✨ Crear Campaña</button>
+        </form>
+    </div>
+
+    <script>
+        // Mostrar nombre del archivo seleccionado
+        const fileInput = document.getElementById('imagen');
+        const fileName = document.getElementById('file-name');
+        
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                fileName.textContent = '📎 ' + e.target.files[0].name;
+            } else {
+                fileName.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
